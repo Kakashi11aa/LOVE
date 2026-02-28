@@ -1,0 +1,118 @@
+    :root {
+        --primary-red: #ff4d6d;
+        --bg-gradient: linear-gradient(180deg, #fff0f3 0%, #ffccd5 100%);
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--bg-gradient);
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.7);
+        padding: 50px 30px;
+        border-radius: 40px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        max-width: 80%;
+    }
+
+    /* Главное сердце */
+    .heart-main {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        background-color: var(--primary-red);
+        margin: 0 auto 40px;
+        transform: rotate(-45deg);
+        animation: heartbeat 1.5s infinite ease-in-out;
+    }
+
+    .heart-main::before, .heart-main::after {
+        content: "";
+        position: absolute;
+        width: 80px;
+        height: 80px;
+        background-color: var(--primary-red);
+        border-radius: 50%;
+    }
+
+    .heart-main::before { top: -40px; left: 0; }
+    .heart-main::after { left: 40px; top: 0; }
+
+    @keyframes heartbeat {
+        0% { transform: rotate(-45deg) scale(1); }
+        20% { transform: rotate(-45deg) scale(1.1); }
+        40% { transform: rotate(-45deg) scale(1); }
+        60% { transform: rotate(-45deg) scale(1.05); }
+        100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    h1 {
+        color: #c9184a;
+        font-size: 22px;
+        line-height: 1.4;
+        margin: 0;
+        min-height: 60px;
+    }
+
+    .counter {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #ff758f;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* Падающие сердечки */
+    .falling-heart {
+        position: absolute;
+        top: -50px;
+        color: var(--primary-red);
+        user-select: none;
+        pointer-events: none;
+        z-index: 1;
+        animation: fall linear forwards;
+        opacity: 0.6;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        10% { opacity: 0.7; }
+        90% { opacity: 0.7; }
+        100% {
+            transform: translateY(110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+button {
+  border: none;
+  padding: 15px 40px;
+  border-radius: 1rem;
+  cursor: pointer;
+  background-color: var(--primary-red);
+  color: #fff;
+  margin-top: 20px;
+}
+
+#main {
+  display: none;
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 16px;
+  width: 90%;
+}
